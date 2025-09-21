@@ -1,0 +1,30 @@
+.list-container {
+  max-width: 1300px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: transparent; /* The body background will show through */
+}
+
+h2 {
+  color: var(--light-text);
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.8em;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.no-products {
+  text-align: center;
+  font-style: italic;
+  color: #888;
+  grid-column: 1 / -1; /* Ocupa todo el ancho del grid */
+  font-size: 1.2em;
+  padding: 50px;
+}

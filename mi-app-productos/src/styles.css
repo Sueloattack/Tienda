@@ -1,0 +1,35 @@
+/* Global Styles */
+:root {
+  --dark-bg: #1a1a2e;
+  --dark-surface: #16213e;
+  --primary-accent: #0f3460;
+  --secondary-accent: #e94560;
+  --light-text: #f0f0f0;
+  --dark-text: #333;
+  --border-radius: 8px;
+  --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+body {
+  background-color: var(--dark-bg);
+  color: var(--light-text);
+  font-family: 'Roboto', 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--light-text);
+  font-weight: 600;
+}
+
+a {
+  color: var(--secondary-accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #ff7a91;
+}
