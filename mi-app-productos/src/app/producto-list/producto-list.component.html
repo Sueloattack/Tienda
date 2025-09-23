@@ -1,10 +1,42 @@
-<div class="list-container">
-  <h2>Listado de Productos</h2>
+      <div class="list-container">
+        <h2>Listado de Productos</h2>
+  
+              <div class="controls-row">
+                <div class="search-bar">
+                  <input type="text" placeholder="Buscar por nombre..." [(ngModel)]="searchTerm" (input)="onSearch()">
+                </div>
+                <div class="filter-select">
+                  <select [(ngModel)]="selectedMarca" (change)="onSearch()">
+                    <option value="">Todas las Marcas</option>
+                    @for (marca of availableMarcas; track marca) {
+                      <option [value]="marca">{{ marca }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="filter-select">
+                  <select [(ngModel)]="selectedCategoria" (change)="onSearch()">
+                    <option value="">Todas las Categorías</option>
+                    @for (categoria of availableCategorias; track categoria) {
+                      <option [value]="categoria">{{ categoria }}</option>
+                    }
+                  </select>
+                </div>
+                <button class="add-product-btn" (click)="onAddProduct()">Agregar Producto</button>
+              </div>  
+        @if (showConfirmDelete) {      <div class="confirmation-overlay">
+        <div class="confirmation-dialog">
+          <p>¿Estás seguro de que quieres eliminar este producto?</p>
+          <div class="confirmation-buttons">
+            <button class="confirm-btn" (click)="confirmDelete()">Sí, eliminar</button>
+            <button class="cancel-btn" (click)="cancelDelete()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    }
 
-  <div class="product-grid">
-    <!-- Usamos el nuevo componente de tarjeta dentro del bucle `@for` -->
+    <div class="product-grid">    <!-- Usamos el nuevo componente de tarjeta dentro del bucle `@for` -->
     @for (producto of productos; track producto.id) {
-      <app-producto-card [producto]="producto" />
+      <app-producto-card [producto]="producto" (edit)="onEditProduct($event)" (delete)="onDeleteProduct($event)" />
     }
     @empty {
       <p class="no-products">No se encontraron productos.</p>

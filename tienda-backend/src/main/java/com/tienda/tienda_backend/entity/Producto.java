@@ -13,7 +13,10 @@ public class Producto {
     private Long id;
 
     private String nombre;
+    private String marca; // Nuevo campo
+    private String categoria; // Nuevo campo
     private Double precio;
+    private Integer stock; // Nuevo campo
     private String imagenUrl;
 
     // Constructor vacío
@@ -21,9 +24,12 @@ public class Producto {
     }
 
     // Constructor con parámetros
-    public Producto(String nombre, Double precio, String imagenUrl) {
+    public Producto(String nombre, String marca, String categoria, Double precio, Integer stock, String imagenUrl) {
         this.nombre = nombre;
+        this.marca = marca;
+        this.categoria = categoria;
         this.precio = precio;
+        this.stock = stock;
         this.imagenUrl = imagenUrl;
     }
 
@@ -44,12 +50,39 @@ public class Producto {
         this.nombre = nombre;
     }
 
+    // Getter y Setter para marca
+    public String getMarca() {
+        return marca;
+    }
+
+    public void setMarca(String marca) {
+        this.marca = marca;
+    }
+
+    // Getter y Setter para categoria
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
+
     public Double getPrecio() {
         return precio;
     }
 
     public void setPrecio(Double precio) {
         this.precio = precio;
+    }
+
+    // Getter y Setter para stock
+    public Integer getStock() {
+        return stock;
+    }
+
+    public void setStock(Integer stock) {
+        this.stock = stock;
     }
 
     public String getImagenUrl() {
@@ -65,8 +98,11 @@ public class Producto {
         return "Producto{" +
                 "id=" + id +
                 ", nombre='" + nombre + '\'' +
+                ", marca='" + marca + '\'' +
+                ", categoria='" + categoria + '\'' +
                 ", precio=" + precio +
+                ", stock=" + stock +
                 ", imagenUrl='" + imagenUrl + '\'' +
-                '}';
+                '}' ;
     }
 }

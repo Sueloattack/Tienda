@@ -1,30 +1,170 @@
 .list-container {
-  max-width: 1300px;
-  margin: 40px auto;
-  padding: 30px;
-  background-color: transparent; /* The body background will show through */
+  max-width: 1400px; /* Aumentado para un mayor ancho */
+  margin: 15px auto 30px auto; /* Ajustado el margin-top */
+  padding: 20px;
+  background-color: var(--dark-surface); /* Usar variable global */
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  position: relative; /* Necesario para el overlay */
 }
 
 h2 {
   color: var(--light-text);
   text-align: center;
-  margin-bottom: 40px;
-  font-size: 2.8em;
-  font-weight: 700;
-  letter-spacing: 1px;
+  margin-bottom: 20px; /* Ajustado para reducir el espacio */
+  font-size: 2.2em; /* Ajustado para ser un poco más pequeño que el h1 global */
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.controls-row {
+  display: flex;
+  justify-content: flex-start; /* Alinear al inicio para que el gap funcione */
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 15px; /* Espacio uniforme entre elementos */
+  flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
 }
 
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 30px;
+  gap: 30px; /* Espaciado más generoso */
+  padding: 10px;
 }
 
 .no-products {
   text-align: center;
   font-style: italic;
   color: #888;
-  grid-column: 1 / -1; /* Ocupa todo el ancho del grid */
+  grid-column: 1 / -1;
   font-size: 1.2em;
   padding: 50px;
+}
+
+.add-product-btn {
+  width: fit-content;
+  padding: 12px 25px;
+  background-color: var(--primary-accent); /* Usar variable global */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0; /* Evita que el botón se encoja */
+}
+
+.add-product-btn:hover {
+  background-color: #0a2a4a; /* Un tono más oscuro de primary-accent */
+  transform: translateY(-2px);
+}
+
+.add-product-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Estilos para el diálogo de confirmación */
+.confirmation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.confirmation-dialog {
+  background-color: var(--dark-surface);
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  text-align: center;
+  color: var(--light-text);
+  max-width: 400px;
+  width: 90%;
+}
+
+.confirmation-dialog p {
+  font-size: 1.3em;
+  margin-bottom: 25px;
+}
+
+.confirmation-buttons button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  margin: 0 10px;
+}
+
+.confirmation-buttons .confirm-btn {
+  background-color: var(--secondary-accent);
+  color: white;
+}
+
+.confirmation-buttons .confirm-btn:hover {
+  background-color: #d43a52;
+}
+
+.confirmation-buttons .cancel-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.confirmation-buttons .cancel-btn:hover {
+  background-color: #5a6268;
+}
+
+/* Estilos para la barra de búsqueda y selectores */
+.search-bar {
+  flex-grow: 1; /* Allow search bar to take more available space */
+  max-width: 250px; /* Slightly increased max-width */
+  min-width: 150px; /* Slightly increased min-width */
+  flex-shrink: 1;
+}
+
+.filter-select {
+  min-width: 150px; /* Slightly increased min-width for selectors */
+  flex-shrink: 0;
+  flex-grow: 1; /* Allow filter selects to grow if space is available */
+}
+
+.search-bar input, .filter-select select {
+  width: 100%;
+  padding: 12px 20px;
+  border: 1px solid var(--primary-accent);
+  border-radius: 8px;
+  font-size: 1.1em;
+  background-color: var(--dark-bg);
+  color: var(--light-text);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23f0f0f0%22%20d%3D%22M287%2C114.7L159.7%2C242c-3.2%2C3.2-8.3%2C3.2-11.5%2C0L5.4%2C114.7c-3.2-3.2-3.2-8.3%2C0-11.5l11.5-11.5c3.2-3.2%2C8.3-3.2%2C11.5%2C0l113.9%2C113.9l113.9-113.9c3.2-3.2%2C8.3-3.2%2C11.5%2C0l11.5%2C11.5C290.2%2C106.4%2C290.2%2C111.5%2C287%2C114.7z%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 12px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3); /* Subtle inner shadow for depth */
+}
+
+.search-bar input:hover, .filter-select select:hover {
+  border-color: var(--secondary-accent); /* Subtle hover effect */
+}
+
+.search-bar input:focus, .filter-select select:focus {
+  border: 2px solid var(--secondary-accent); /* Thicker border on focus */
+  box-shadow: 0 0 10px rgba(233, 69, 96, 0.7); /* More pronounced glow */
+  outline: none;
 }

@@ -2,39 +2,134 @@
   background-color: var(--dark-surface);
   border: 1px solid var(--primary-accent);
   border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
   overflow: hidden;
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, height 0.4s ease; /* Añadir transición para la altura */
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start; /* Alinear contenido al inicio */
+  height: 500px; /* Altura fija inicial para todas las tarjetas */
+}
+
+.product-card.expanded {
+  height: 650px; /* Altura expandida para mostrar más información */
+  overflow-y: auto; /* Permitir scroll si el contenido excede */
 }
 
 .product-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
 }
 
 .product-image {
   width: 100%;
-  height: 220px;
+  height: 250px; /* Ajustar altura de la imagen para dejar espacio a la info */
   object-fit: cover;
   border-bottom: 1px solid var(--primary-accent);
+  border-top-left-radius: var(--border-radius);
+  border-top-right-radius: var(--border-radius);
 }
 
 .product-info {
-  padding: 20px;
+  padding: 15px 20px;
+  /* flex-grow: 1; */ /* Eliminar flex-grow para controlar mejor el espacio */
+  display: flex;
+  flex-direction: column;
 }
 
 .product-name {
-  font-size: 1.4em;
+  font-size: 1.5em; /* Aumentar tamaño */
   font-weight: 700;
-  margin: 0 0 15px;
+  margin: 0 0 10px;
   color: var(--light-text);
+  text-align: center; /* Centrar nombre */
 }
 
 .product-price {
-  font-size: 1.2em;
+  font-size: 1.8em; /* Más imponente */
   color: var(--secondary-accent);
-  font-weight: 700;
+  font-weight: 800; /* Más negrita */
+  /* margin-top: auto; */ /* Eliminar */
+  padding-top: 0; /* Eliminar */
+  border-top: none; /* Eliminar */
+  text-align: center; /* Centrar precio */
+  margin-bottom: 15px; /* Espacio debajo del precio */
+}
+
+.additional-info {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.product-brand, .product-category, .product-stock {
+  font-size: 0.95em;
+  color: #bbb; /* Un gris más suave */
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.product-brand strong, .product-category strong, .product-stock strong {
+  color: var(--light-text);
+  margin-right: 5px;
+}
+
+.product-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 15px;
+  border-top: 1px solid var(--primary-accent);
+  background-color: #282c4a; /* Mantener un tono ligeramente más oscuro */
+  margin-top: auto; /* Empujar los botones hacia abajo */
+}
+
+.product-actions button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-size: 0.95em;
+}
+
+.product-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.edit-btn {
+  background-color: var(--primary-accent);
+  color: var(--light-text);
+}
+
+.edit-btn:hover {
+  background-color: #0a2a4a;
+}
+
+.delete-btn {
+  background-color: var(--secondary-accent);
+  color: var(--light-text);
+}
+
+.delete-btn:hover {
+  background-color: #d43a52;
+}
+
+.info-btn {
+  background-color: #6c757d; /* Un color neutro para info */
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-btn:hover {
+  background-color: #5a6268;
+}
+
+.info-btn .icon {
+  margin-left: 5px;
+  font-weight: bold;
+  font-size: 1.1em;
 }

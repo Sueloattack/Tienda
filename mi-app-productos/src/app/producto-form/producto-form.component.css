@@ -28,20 +28,26 @@ label {
 input[type="text"],
 input[type="number"] {
   width: 100%;
-  padding: 15px;
+  padding: 12px 20px;
   border: 1px solid var(--primary-accent);
-  border-radius: 6px;
+  border-radius: 8px; /* Consistent border-radius */
   box-sizing: border-box;
-  font-size: 16px;
+  font-size: 1.1em;
   background-color: var(--dark-bg);
   color: var(--light-text);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3); /* Subtle inner shadow for depth */
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover {
+  border-color: var(--secondary-accent); /* Subtle hover effect */
 }
 
 input[type="text"]:focus,
 input[type="number"]:focus {
-  border-color: var(--secondary-accent);
-  box-shadow: 0 0 8px rgba(233, 69, 96, 0.5);
+  border: 2px solid var(--secondary-accent); /* Thicker border on focus */
+  box-shadow: 0 0 10px rgba(233, 69, 96, 0.7); /* More pronounced glow */
   outline: none;
 }
 
@@ -51,8 +57,14 @@ input[type="number"]:focus {
   margin-top: 8px;
 }
 
+.form-actions {
+  display: flex;
+  justify-content: space-between; /* Distribute space between buttons */
+  margin-top: 30px; /* Space above the buttons */
+}
+
 button[type="submit"] {
-  width: 100%;
+  width: 48%; /* Ajustar ancho para que quepan dos botones */
   background-color: var(--secondary-accent);
   color: white;
   padding: 15px;
@@ -72,4 +84,21 @@ button[type="submit"]:disabled {
   background-color: #555;
   color: #888;
   cursor: not-allowed;
+}
+
+.cancel-button {
+  width: 48%; /* Ajustar ancho para que quepan dos botones */
+  background-color: #6c757d; /* Un color gris para cancelar */
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.cancel-button:hover {
+  background-color: #5a6268;
 }

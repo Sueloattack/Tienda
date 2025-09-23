@@ -29,4 +29,16 @@ public class ProductoService {
     public void deleteProducto(Long id) {
         productoRepository.deleteById(id);
     }
+
+    public List<Producto> searchProductosByName(String nombre) {
+        return productoRepository.findByNombreContainingIgnoreCase(nombre);
+    }
+
+    public List<Producto> searchProductosByMarca(String marca) {
+        return productoRepository.findByMarcaContainingIgnoreCase(marca);
+    }
+
+    public List<Producto> searchProductosByCategoria(String categoria) {
+        return productoRepository.findByCategoriaContainingIgnoreCase(categoria);
+    }
 }

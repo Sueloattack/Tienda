@@ -2,7 +2,9 @@ package com.tienda.tienda_backend.controller;
 
 import com.tienda.tienda_backend.entity.Producto;
 import com.tienda.tienda_backend.repository.ProductoRepository;
+import com.tienda.tienda_backend.service.ProductoService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,10 +17,25 @@ public class ProductoController {
     @Autowired
     private ProductoRepository productoRepository;
 
-    // Listar todos los productos
+    @Autowired
+    private ProductoService productoService;
+
+    // Listar todos los productos o buscar por nombre, marca o categoría
     @GetMapping
-    public List<Producto> listar() {
-        return productoRepository.findAll();
+    public List<Producto> searchProductos(
+            @RequestParam(required = false) String nombre,
+            @RequestParam(required = false) String marca,
+            @RequestParam(required = false) String categoria) {
+
+        if (nombre != null && !nombre.isEmpty()) {
+            return productoService.searchProductosByName(nombre);
+        } else if (marca != null && !marca.isEmpty()) {
+            return productoService.searchProductosByMarca(marca);
+        } else if (categoria != null && !categoria.isEmpty()) {
+            return productoService.searchProductosByCategoria(categoria);
+        } else {
+            return productoService.getProductos();
+        }
     }
 
     // Buscar producto por id
@@ -39,15 +56,18 @@ public class ProductoController {
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
         producto.setNombre(productoDatos.getNombre());
+        producto.setMarca(productoDatos.getMarca()); // Nuevo campo
+        producto.setCategoria(productoDatos.getCategoria()); // Nuevo campo
         producto.setPrecio(productoDatos.getPrecio());
+        producto.setStock(productoDatos.getStock()); // Nuevo campo
         producto.setImagenUrl(productoDatos.getImagenUrl());
         return productoRepository.save(producto);
     }
 
     // Eliminar producto
     @DeleteMapping("/{id}")
-    public String eliminar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         productoRepository.deleteById(id);
-        return "Producto eliminado con id " + id;
+        return ResponseEntity.noContent().build(); // Devuelve 204 No Content
     }
 }

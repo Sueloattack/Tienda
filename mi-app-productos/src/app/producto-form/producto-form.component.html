@@ -12,6 +12,30 @@
     </div>
 
     <div class="form-group">
+      <label for="marca">Marca:</label>
+      <input id="marca" type="text" formControlName="marca">
+      @if (productoForm.get('marca')?.invalid && productoForm.get('marca')?.touched) {
+        <p class="error-message">La marca es obligatoria.</p>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="categoria">Categoría:</label>
+      <input id="categoria" type="text" formControlName="categoria">
+      @if (productoForm.get('categoria')?.invalid && productoForm.get('categoria')?.touched) {
+        <p class="error-message">La categoría es obligatoria.</p>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="stock">Stock:</label>
+      <input id="stock" type="number" formControlName="stock">
+      @if (productoForm.get('stock')?.invalid && productoForm.get('stock')?.touched) {
+        <p class="error-message">El stock es obligatorio y debe ser un número positivo.</p>
+      }
+    </div>
+
+    <div class="form-group">
       <label for="precio">Precio:</label>
       <input id="precio" type="number" formControlName="precio">
       @if (productoForm.get('precio')?.invalid && productoForm.get('precio')?.touched) {
@@ -27,6 +51,9 @@
       }
     </div>
 
-    <button type="submit" [disabled]="!productoForm.valid">Guardar Producto</button>
+    <div class="form-actions">
+      <button type="submit" [disabled]="!productoForm.valid">Guardar Producto</button>
+      <button type="button" class="cancel-button" (click)="onCancel()">Cancelar</button>
+    </div>
   </form>
 </div>
